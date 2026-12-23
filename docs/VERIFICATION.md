@@ -6,11 +6,11 @@ This document records executed evidence, not intended behavior.
 | --- | --- | --- |
 | TypeScript | PASS | `npm run typecheck` completed successfully on 2026-12-23. |
 | Unit tests | PASS | `npm run test` completed: 3 test files, 27 tests passed on 2026-12-23. |
-| Integration tests | BLOCKED | Supabase Docker is healthy, but `npm run test:integration` fails before the first test under local Node 20 because `@supabase/realtime-js` requires Node 22 native WebSocket support. |
-| MCP integration tests | BLOCKED | `npm run test:mcp` fails before the first test for the same local Node 20 WebSocket limitation. |
+| Integration tests | PASS | Under Node 22, `npm run verify` completed all 34 database integration tests on 2026-12-23. It also includes the 27 passing unit tests. |
+| MCP integration tests | PASS | Under Node 22 and a local QuoteFlow server, `npm run test:mcp` completed 11 MCP HTTP, tool, validation, owner-scope, and key-revocation tests on 2026-12-23. |
 | Production build | PASS | `npm run build` completed on 2026-12-23 using Next 15's default Webpack mode. |
-| Static security review | PARTIAL | Database/RLS and MCP code were reviewed; no Critical/High static finding. Live authorization and transport checks await Node 22. |
-| Browser UI checks | BLOCKED | A local development server started, but this environment forbids shell and browser loopback connections. |
+| Security review | PASS for automated scope | Database/RLS and MCP code had no Critical/High static finding; live integration tests exercised owner isolation, booking/payment concurrency, token revocation, and transport authorization. |
+| Browser UI checks | NOT RUN | Browser automation paused after manual Chrome input was detected. No customer or account data was entered. |
 | Public deployment | NOT DEPLOYED | No host credentials or live URL are available. |
 | Claude connectivity | NOT VERIFIED | Requires an authenticated Claude client connected to a deployed HTTPS MCP endpoint. |
 
