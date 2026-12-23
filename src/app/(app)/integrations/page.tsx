@@ -80,10 +80,10 @@ export default async function IntegrationsPage() {
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           <Card
-            className="gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04),0_20px_50px_-40px_rgba(15,27,51,0.35)]"
+            className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none"
             data-testid="mcp-connection-card"
           >
-            <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white px-5 py-4.5">
+            <CardHeader className="border-b border-border bg-muted/40 px-5 py-4.5">
               <CardTitle className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-slate-950 text-white">
                   <PlugZap className="size-4" />
@@ -146,7 +146,7 @@ export default async function IntegrationsPage() {
             initialLastTool={profile.mcp_last_tool}
           />
 
-          <Card className="gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
+          <Card className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none">
             <CardHeader className="border-b border-slate-100 px-5 py-4.5">
               <CardTitle className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
@@ -242,7 +242,7 @@ export default async function IntegrationsPage() {
             </CardContent>
           </Card>
 
-          <Card className="gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
+          <Card className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none">
             <CardHeader className="border-b border-slate-100 px-5 py-4.5">
               <CardTitle className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
@@ -280,7 +280,7 @@ export default async function IntegrationsPage() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24">
-          <Card className="gap-0 rounded-2xl border-slate-200/80 bg-slate-950 py-0 text-white shadow-[0_14px_36px_-24px_rgba(15,27,51,0.5)]">
+          <Card className="gap-0 rounded-lg border-[var(--color-ink)] bg-[var(--color-ink)] py-0 text-primary-foreground shadow-none">
             <CardContent className="p-5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-white/10 text-blue-200">
                 <ShieldCheck className="size-4.5" />
@@ -312,7 +312,7 @@ export default async function IntegrationsPage() {
             </CardContent>
           </Card>
 
-          <Card className="gap-0 rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
+          <Card className="gap-0 rounded-lg border-border bg-card py-0 shadow-none">
             <CardContent className="p-5">
               <p className="text-sm font-semibold text-slate-900">Where Claude&apos;s numbers come from</p>
               <p className="mt-1.5 text-[12.5px] leading-5 text-slate-600">

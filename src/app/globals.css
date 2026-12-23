@@ -1,3 +1,5 @@
+/* Hallmark · screen-system: event operations ledger · genre: modern-minimal · scope: app · v2.0.0
+ * critique: replaces generic blue SaaS chrome with a warm, document-led financial workspace. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -49,38 +51,60 @@
 }
 
 :root {
-  --background: #f5f7fb;
-  --foreground: #0f1b33;
-  --card: #ffffff;
-  --card-foreground: #0f1b33;
-  --popover: #ffffff;
-  --popover-foreground: #0f1b33;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --secondary: #eef2f8;
-  --secondary-foreground: #17233d;
-  --muted: #f1f4f9;
-  --muted-foreground: #60708a;
-  --accent: #eef4ff;
-  --accent-foreground: #1d4ed8;
-  --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #d7dfeb;
-  --ring: #3b82f6;
-  --chart-1: #2563eb;
-  --chart-2: #0f766e;
-  --chart-3: #d97706;
-  --chart-4: #7c3aed;
-  --chart-5: #64748b;
-  --radius: 0.75rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f1b33;
-  --sidebar-primary: #2563eb;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef4ff;
-  --sidebar-accent-foreground: #1d4ed8;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #3b82f6;
+  --color-paper: #f6f3ed;
+  --color-paper-raised: #fffdf9;
+  --color-paper-muted: #eeeae1;
+  --color-ink: #1f2925;
+  --color-ink-soft: #43504a;
+  --color-ink-faint: #6a746e;
+  --color-teal: #155c51;
+  --color-teal-hover: #104940;
+  --color-teal-ink: #f5fbf7;
+  --color-teal-wash: #e3eee9;
+  --color-gold: #a56922;
+  --color-gold-wash: #f8eedc;
+  --color-red: #b33b32;
+  --color-red-wash: #fae9e7;
+  --color-line: #d9d5cc;
+  --color-line-strong: #bfb9ad;
+  --color-focus: #155c51;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-raised);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-raised);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-teal);
+  --primary-foreground: var(--color-teal-ink);
+  --secondary: var(--color-paper-muted);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-muted);
+  --muted-foreground: var(--color-ink-faint);
+  --accent: var(--color-teal-wash);
+  --accent-foreground: var(--color-teal-hover);
+  --destructive: var(--color-red);
+  --border: var(--color-line);
+  --input: var(--color-line-strong);
+  --ring: var(--color-focus);
+  --chart-1: var(--color-teal);
+  --chart-2: var(--color-gold);
+  --chart-3: var(--color-red);
+  --chart-4: var(--color-ink-soft);
+  --chart-5: var(--color-ink-faint);
+  --radius: 0.625rem;
+  --radius-control: 0.5rem;
+  --shadow-raised: 0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --dur-micro: 140ms;
+  --dur-short: 200ms;
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --sidebar: var(--color-paper-raised);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-teal);
+  --sidebar-primary-foreground: var(--color-teal-ink);
+  --sidebar-accent: var(--color-teal-wash);
+  --sidebar-accent-foreground: var(--color-teal-hover);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-focus);
 }
 
 @layer base {
@@ -91,14 +115,30 @@
     @apply font-sans antialiased;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--background);
+    border-radius: 999px;
+    background: var(--color-line-strong);
   }
   ::selection {
-    background: #dbeafe;
-    color: #172554;
+    background: var(--color-teal-wash);
+    color: var(--color-ink);
   }
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button {
@@ -118,11 +158,8 @@
   .text-balance {
     text-wrap: balance;
   }
-  .app-grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(148 163 184 / 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(148 163 184 / 0.12) 1px, transparent 1px);
-    background-size: 44px 44px;
+  .app-workspace {
+    background: var(--color-paper);
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;

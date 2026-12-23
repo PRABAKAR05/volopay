@@ -16,14 +16,14 @@ export function FormAlert({
   className?: string;
 }) {
   const tones = {
-    error: "border-rose-200 bg-rose-50 text-rose-800",
-    success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    warning: "border-amber-200 bg-amber-50 text-amber-900",
-    info: "border-blue-200 bg-blue-50 text-blue-800",
+    error: "border-destructive/30 bg-destructive/10 text-destructive",
+    success: "border-primary/30 bg-accent text-accent-foreground",
+    warning: "border-[var(--color-gold)]/30 bg-[var(--color-gold-wash)] text-[var(--color-ink)]",
+    info: "border-primary/30 bg-accent text-accent-foreground",
   } as const;
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={cn("flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm leading-5", tones[tone], className)}>
+    <div role={tone === "error" ? "alert" : "status"} className={cn("flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm leading-5", tones[tone], className)}>
       <Icon className="mt-0.5 size-4 shrink-0" />
       <div className="min-w-0">{children}</div>
     </div>
@@ -33,7 +33,7 @@ export function FormAlert({
 export function FieldError({ id, message }: { id?: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-xs font-medium leading-5 text-rose-600">
+    <p id={id} className="mt-1.5 text-xs font-medium leading-5 text-destructive">
       {message}
     </p>
   );
@@ -50,7 +50,7 @@ export function SubmitButton({ pendingLabel = "Please wait…", children, disabl
     <Button type="submit" disabled={pending || disabled} aria-disabled={pending || disabled} {...props}>
       {pending ? (
         <>
-          <Loader2 className="size-4 animate-spin" />
+          <Loader2 className="size-4 motion-safe:animate-spin" />
           {pendingLabel}
         </>
       ) : (

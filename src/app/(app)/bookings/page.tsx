@@ -115,7 +115,7 @@ export default async function BookingsPage({
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-5">
           <Card
-            className="gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]"
+            className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none"
             data-testid="confirmed-bookings"
           >
             <CardHeader className="flex flex-row items-center justify-between border-b border-slate-100 px-5 py-4.5">
@@ -254,7 +254,7 @@ export default async function BookingsPage({
           </Card>
 
           <Card
-            className="gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]"
+            className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none"
             data-testid="awaiting-confirmation"
           >
             <CardHeader className="flex flex-row items-center justify-between border-b border-slate-100 px-5 py-4.5">
@@ -348,7 +348,7 @@ export default async function BookingsPage({
 
           {cancelledWithPayments.length > 0 ? (
             <Card
-              className="gap-0 overflow-hidden rounded-2xl border-slate-300/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]"
+              className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none"
               data-testid="cancelled-retained-payments"
             >
               <CardHeader className="border-b border-slate-100 px-5 py-4.5">
@@ -416,7 +416,7 @@ export default async function BookingsPage({
 
         <aside className="space-y-4 lg:sticky lg:top-24">
           <Card className="gap-0 rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04),0_14px_36px_-28px_rgba(15,27,51,0.35)]">
-            <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white px-5 py-4">
+            <CardHeader className="border-b border-border bg-muted/40 px-5 py-4">
               <div className="flex items-center gap-2">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                   <Clock3 className="size-4" />
@@ -438,7 +438,7 @@ export default async function BookingsPage({
             </CardContent>
           </Card>
 
-          <Card className="gap-0 rounded-2xl border-slate-200/80 bg-slate-950 py-0 text-white shadow-[0_14px_36px_-24px_rgba(15,27,51,0.5)]">
+          <Card className="gap-0 rounded-lg border-[var(--color-ink)] bg-[var(--color-ink)] py-0 text-primary-foreground shadow-none">
             <CardContent className="p-5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-white/10 text-blue-200">
                 <ShieldAlert className="size-4.5" />

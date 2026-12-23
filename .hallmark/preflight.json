@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-23",
+  "findings": {
+    "fonts": "Geist and Geist Mono through next/font",
+    "palette": "Custom CSS variables in src/app/globals.css",
+    "motion": "motion/react 15",
+    "spacing": "Tailwind 4 utility scale",
+    "framework": "Next.js 15 App Router"
+  },
+  "preserve": ["routes", "Supabase/MCP wiring", "existing business rules", "Geist font stack"],
+  "introduce": ["event operations ledger tokens", "document-first surface hierarchy", "reduced-motion microinteractions"]
+}

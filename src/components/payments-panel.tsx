@@ -51,13 +51,13 @@ function PaymentForm({
   const amountError = fieldErrors.amount?.[0] ?? (exceedsOutstanding ? "Amount exceeds the outstanding balance." : undefined);
 
   return (
-    <div className="mt-5 border-t border-slate-100 pt-5">
+    <div className="mt-5 border-t border-border pt-5">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-slate-900">Record a payment received</h3>
+        <h3 className="text-sm font-semibold text-foreground">Record a payment received</h3>
         <button
           type="button"
           onClick={() => setAmount(minorToRupeesInput(outstandingMinor))}
-          className="text-xs font-semibold text-blue-700 underline-offset-4 hover:underline"
+          className="text-xs font-semibold text-primary underline-offset-4 hover:underline"
         >
           Use full balance
         </button>
@@ -78,11 +78,11 @@ function PaymentForm({
         <input type="hidden" name="quotationId" value={quotationId} />
 
         <div>
-          <Label htmlFor="payment-amount" className="mb-1.5 text-[13px] font-medium text-slate-800">
+          <Label htmlFor="payment-amount" className="mb-1.5 text-[13px] font-medium text-foreground">
             Amount received (₹)
           </Label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">₹</span>
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">₹</span>
             <Input
               id="payment-amount"
               name="amount"
@@ -93,20 +93,20 @@ function PaymentForm({
               autoComplete="off"
               required
               aria-invalid={Boolean(amountError)}
-              className="h-10 rounded-xl border-slate-300 bg-white pl-7 text-[14.5px] shadow-xs tabular-nums"
+              className="h-10 rounded-[var(--radius-control)] border-input bg-card pl-7 text-[14.5px] tabular-nums"
             />
           </div>
           <div className="mt-1.5 flex items-start justify-between gap-2">
             <FieldError message={amountError} />
             {!amountError ? (
-              <p className="ml-auto text-[11px] text-slate-500">Outstanding {formatINR(outstandingMinor)}</p>
+              <p className="ml-auto text-[11px] text-muted-foreground">Outstanding {formatINR(outstandingMinor)}</p>
             ) : null}
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label htmlFor="payment-date" className="mb-1.5 text-[13px] font-medium text-slate-800">
+            <Label htmlFor="payment-date" className="mb-1.5 text-[13px] font-medium text-foreground">
               Payment date
             </Label>
             <Input
@@ -118,13 +118,13 @@ function PaymentForm({
               onChange={(event) => setPaymentDate(event.target.value)}
               required
               aria-invalid={Boolean(fieldErrors.paymentDate)}
-              className="h-10 rounded-xl border-slate-300 bg-white px-3 text-sm shadow-xs"
+              className="h-10 rounded-[var(--radius-control)] border-input bg-card px-3 text-sm"
             />
             <FieldError message={fieldErrors.paymentDate?.[0]} />
           </div>
 
           <div>
-            <Label htmlFor="payment-method" className="mb-1.5 text-[13px] font-medium text-slate-800">
+            <Label htmlFor="payment-method" className="mb-1.5 text-[13px] font-medium text-foreground">
               Payment method
             </Label>
             <select
@@ -132,7 +132,7 @@ function PaymentForm({
               name="paymentMethod"
               value={paymentMethod}
               onChange={(event) => setPaymentMethod(event.target.value as PaymentMethod)}
-              className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-800 shadow-xs outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-500/20"
+              className="h-10 w-full rounded-[var(--radius-control)] border border-input bg-card px-3 text-sm text-foreground outline-none"
               aria-invalid={Boolean(fieldErrors.paymentMethod)}
             >
               {PAYMENT_METHODS.map((method) => (
@@ -146,8 +146,8 @@ function PaymentForm({
         </div>
 
         <div>
-          <Label htmlFor="payment-reference" className="mb-1.5 text-[13px] font-medium text-slate-800">
-            Reference note <span className="font-normal text-slate-400">(optional)</span>
+          <Label htmlFor="payment-reference" className="mb-1.5 text-[13px] font-medium text-foreground">
+            Reference note <span className="font-normal text-muted-foreground">(optional)</span>
           </Label>
           <Input
             id="payment-reference"
@@ -158,7 +158,7 @@ function PaymentForm({
             maxLength={300}
             autoComplete="off"
             aria-invalid={Boolean(fieldErrors.referenceNote)}
-            className="h-10 rounded-xl border-slate-300 bg-white text-sm shadow-xs"
+            className="h-10 rounded-[var(--radius-control)] border-input bg-card text-sm"
           />
           <FieldError message={fieldErrors.referenceNote?.[0]} />
         </div>
@@ -166,15 +166,15 @@ function PaymentForm({
         <SubmitButton
           pendingLabel="Recording…"
           disabled={exceedsOutstanding}
-          className="h-10 w-full rounded-xl shadow-[0_8px_20px_-10px_rgba(37,99,235,0.9)]"
+          className="h-10 w-full rounded-[var(--radius-control)]"
         >
           <IndianRupee className="size-4" />
           Record payment
         </SubmitButton>
       </form>
 
-      <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-5 text-slate-500">
-        <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-slate-400" />
+      <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-5 text-muted-foreground">
+        <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
         QuoteFlow records payments you enter manually. It does not process or verify bank transfers.
       </p>
     </div>
@@ -205,17 +205,17 @@ export function PaymentsPanel({
   return (
     <Card
       className={cn(
-        "gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]",
-        cancelled && "border-slate-300/80"
+        "gap-0 overflow-hidden rounded-[var(--radius)] border-border bg-card py-0 shadow-[var(--shadow-raised)]",
+        cancelled && "border-[var(--color-line-strong)]"
       )}
       data-testid="payments-panel"
     >
-      <CardHeader className="flex flex-row items-center justify-between border-b border-slate-100 px-5 py-4">
+      <CardHeader className="flex flex-row items-center justify-between border-b border-border px-5 py-4">
         <div>
-          <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-slate-900">Payments &amp; balance</CardTitle>
-          <p className="mt-0.5 text-xs text-slate-500">Based on manually recorded receipts</p>
+          <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">Payments &amp; balance</CardTitle>
+          <p className="mt-0.5 text-xs text-muted-foreground">Based on manually recorded receipts</p>
         </div>
-        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+        <span className="text-[11px] font-medium text-muted-foreground">
           {cancelled ? "Retained" : "Manual"}
         </span>
       </CardHeader>
@@ -247,13 +247,13 @@ export function PaymentsPanel({
           <div
             className={cn(
               "flex items-center justify-between gap-3 rounded-xl px-3.5 py-3",
-              cancelled ? "bg-slate-100" : "bg-slate-950 text-white"
+              cancelled ? "bg-muted" : "bg-foreground text-card"
             )}
           >
-            <dt className={cn("text-xs font-medium", cancelled ? "text-slate-600" : "text-slate-300")}>
+            <dt className={cn("text-xs font-medium", cancelled ? "text-muted-foreground" : "text-card/70")}>
               {cancelled ? "Active outstanding" : "Outstanding balance"}
             </dt>
-            <dd className={cn("text-[17px] font-semibold tracking-[-0.02em] tabular-nums", cancelled && "text-slate-500")}>
+            <dd className={cn("text-[17px] font-semibold tracking-[-0.02em] tabular-nums", cancelled && "text-muted-foreground")}>
               {cancelled ? "Not applicable" : formatINR(outstandingMinor)}
             </dd>
           </div>
@@ -281,7 +281,7 @@ export function PaymentsPanel({
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={paidPercent} aria-label="Payments received toward grand total">
                 <div
-                  className={cn("h-full rounded-full transition-[width] duration-300", advanceMet ? "bg-emerald-500" : "bg-blue-600")}
+                  className={cn("h-full rounded-full motion-safe:transition-[width] motion-safe:duration-300", advanceMet ? "bg-primary" : "bg-[var(--color-gold)]")}
                   style={{ width: `${paidPercent}%` }}
                 />
               </div>

@@ -8,7 +8,6 @@ import {
   MapPin,
   ReceiptIndianRupee,
   ShieldCheck,
-  Sparkles,
   XCircle,
 } from "lucide-react";
 import { AcceptQuoteForm } from "@/components/accept-quote-form";
@@ -49,8 +48,8 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
 
 function UnavailablePage() {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-[#f3f5f9] px-5 py-12">
-      <Card className="w-full max-w-md gap-0 rounded-3xl border-slate-200/80 bg-white py-0 text-center shadow-[0_24px_70px_-40px_rgba(15,27,51,0.4)]">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-5 py-12">
+      <Card className="w-full max-w-md gap-0 rounded-lg border-border bg-card py-0 text-center shadow-none">
         <CardContent className="p-8">
           <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
             <Link2Off className="size-5" />
@@ -106,19 +105,19 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
   const isPublished = status === "PUBLISHED";
 
   return (
-    <div className="min-h-dvh bg-[#f3f5f9] pb-12">
-      <header className="border-b border-slate-200/80 bg-white">
+    <div className="min-h-dvh bg-background pb-12">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-[12px] font-semibold text-white">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[var(--color-ink)] text-[12px] font-semibold text-primary-foreground">
               {initials(snapshot.business_name)}
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold tracking-[-0.015em] text-slate-950">{snapshot.business_name}</p>
-              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500">Event services</p>
+              <p className="text-[11px] font-medium text-muted-foreground">Event services</p>
             </div>
           </div>
-          <span className="shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">Quotation</span>
+          <span className="shrink-0 text-[11px] font-medium text-muted-foreground">Quotation</span>
         </div>
       </header>
 
@@ -169,7 +168,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
 
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
           <div className="space-y-5">
-            <Card className="gap-0 overflow-hidden rounded-3xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04),0_22px_60px_-42px_rgba(15,27,51,0.4)]">
+            <Card className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-[var(--shadow-raised)]">
               <CardContent className="p-5 sm:p-7">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] font-semibold text-slate-600">
@@ -188,8 +187,8 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
                       <span className="font-semibold text-slate-900">{snapshot.client_name}</span>
                     </p>
                   </div>
-                  <div className="shrink-0 rounded-2xl bg-slate-950 px-5 py-4 text-white">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">Grand total</p>
+                  <div className="shrink-0 border-y border-[var(--color-ink)] bg-[var(--color-ink)] px-5 py-4 text-primary-foreground">
+                    <p className="text-[11px] font-medium text-primary-foreground/70">Grand total</p>
                     <p className="mt-1 text-[26px] font-semibold leading-none tracking-[-0.035em] tabular-nums sm:text-[28px]">
                       {formatINR(snapshot.grand_total_minor)}
                     </p>
@@ -203,7 +202,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
                       <CalendarDays className="size-4" />
                     </span>
                     <div>
-                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Event date</p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Event date</p>
                       <p className="mt-0.5 text-[13px] font-medium leading-5 text-slate-900">
                         {formatDate(snapshot.event_date, "weekday")}
                       </p>
@@ -214,7 +213,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
                       <MapPin className="size-4" />
                     </span>
                     <div>
-                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">Venue</p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Venue</p>
                       <p className="mt-0.5 text-[13px] font-medium leading-5 text-slate-900">{snapshot.event_venue}</p>
                     </div>
                   </div>
@@ -222,11 +221,11 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
               </CardContent>
             </Card>
 
-            <Card className="gap-0 rounded-3xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
+            <Card className="gap-0 rounded-lg border-border bg-card py-0 shadow-none">
               <CardContent className="p-5 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-slate-950">Services &amp; pricing</h2>
-                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400">INR</span>
+                  <span className="text-[11px] font-medium text-muted-foreground">INR</span>
                 </div>
 
                 <div className="mt-4 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200">
@@ -276,14 +275,14 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
                         </div>
                       ) : null}
                     </dl>
-                    <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-slate-950 px-4 py-4 text-white">
+                    <div className="mt-3 flex items-center justify-between gap-3 bg-[var(--color-ink)] px-4 py-4 text-primary-foreground">
                       <span className="text-sm font-medium text-slate-300">Grand total</span>
                       <span className="text-[22px] font-semibold tracking-[-0.03em] tabular-nums">
                         {formatINR(snapshot.grand_total_minor)}
                       </span>
                     </div>
 
-                    <div className="mt-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+                    <div className="mt-3 border-l-2 border-primary bg-accent/70 p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="text-xs font-semibold text-blue-950">Required advance to confirm</p>
@@ -312,14 +311,14 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
               </CardContent>
             </Card>
 
-            <Card className="gap-0 rounded-3xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
+            <Card className="gap-0 rounded-lg border-border bg-card py-0 shadow-none">
               <CardContent className="grid gap-6 p-5 sm:grid-cols-2 sm:p-7">
                 <div>
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Payment terms</h2>
+                  <h2 className="text-sm font-semibold text-foreground">Payment terms</h2>
                   <p className="mt-2.5 whitespace-pre-line text-sm leading-6 text-slate-700">{snapshot.payment_terms}</p>
                 </div>
                 <div>
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Notes</h2>
+                  <h2 className="text-sm font-semibold text-foreground">Notes</h2>
                   {snapshot.notes ? (
                     <p className="mt-2.5 whitespace-pre-line text-sm leading-6 text-slate-700">{snapshot.notes}</p>
                   ) : (
@@ -339,15 +338,11 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
           <aside className="space-y-4 lg:sticky lg:top-6">
             {isPublished ? (
               <Card
-                className="gap-0 overflow-hidden rounded-3xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04),0_20px_50px_-36px_rgba(15,27,51,0.4)]"
+                className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-[var(--shadow-raised)]"
                 data-testid="accept-panel"
               >
                 <CardContent className="p-5">
-                  <p className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-blue-700">
-                    <Sparkles className="size-3" />
-                    Ready for your response
-                  </p>
-                  <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-slate-950">Accept this quotation</h2>
+                  <h2 className="text-xl font-semibold tracking-[-0.03em] text-slate-950">Accept this quotation</h2>
                   <p className="mt-1.5 text-[13px] leading-5 text-slate-600">
                     Enter your name and confirm below. The business will then confirm the event date and booking.
                   </p>

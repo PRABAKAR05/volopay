@@ -38,7 +38,7 @@ export type QuoteEditorInitialValues = {
 type LocalItem = EditorItemValues & { key: string };
 
 const inputClass =
-  "h-10 rounded-xl border-slate-300 bg-white px-3.5 text-[14.5px] shadow-xs placeholder:text-slate-400 focus-visible:border-blue-500";
+  "h-10 rounded-[var(--radius-control)] border-border bg-card px-3.5 text-[14.5px] text-foreground shadow-none placeholder:text-muted-foreground";
 
 let itemKeyCounter = 0;
 function nextItemKey(): string {
@@ -187,12 +187,12 @@ export function QuoteEditorForm({
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_356px]">
         <div className="space-y-5">
-          <Card className="gap-0 rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
-            <CardHeader className="border-b border-slate-100 px-5 py-4">
-              <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
+          <Card className="gap-0 rounded-lg border-border bg-card py-0 shadow-none">
+            <CardHeader className="border-b border-border px-5 py-4">
+              <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-foreground">
                 Event &amp; customer
               </CardTitle>
-              <p className="mt-0.5 text-xs text-slate-500">Who the quote is for and where the event takes place.</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">Who the quote is for and where the event takes place.</p>
             </CardHeader>
             <CardContent className="grid gap-4 p-5 sm:grid-cols-2">
               <div>
@@ -289,8 +289,8 @@ export function QuoteEditorForm({
             </CardContent>
           </Card>
 
-          <Card className="gap-0 rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-slate-100 px-5 py-4">
+          <Card className="gap-0 rounded-lg border-border bg-card py-0 shadow-none">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border px-5 py-4">
               <div>
                 <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
                   Services &amp; pricing
@@ -424,8 +424,8 @@ export function QuoteEditorForm({
             </div>
           </Card>
 
-          <Card className="gap-0 rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04)]">
-            <CardHeader className="border-b border-slate-100 px-5 py-4">
+          <Card className="gap-0 rounded-lg border-border bg-card py-0 shadow-none">
+            <CardHeader className="border-b border-border px-5 py-4">
               <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
                 Discount, tax &amp; payment terms
               </CardTitle>
@@ -558,10 +558,10 @@ export function QuoteEditorForm({
         </div>
 
         <aside className="lg:sticky lg:top-24">
-          <Card className="gap-0 overflow-hidden rounded-2xl border-slate-200/80 bg-white py-0 shadow-[0_1px_2px_rgba(15,27,51,0.04),0_14px_36px_-28px_rgba(15,27,51,0.35)]">
-            <CardHeader className="border-b border-slate-100 bg-gradient-to-br from-slate-50 to-white px-5 py-4">
+          <Card className="gap-0 overflow-hidden rounded-lg border-border bg-card py-0 shadow-none">
+            <CardHeader className="border-b border-border bg-muted/40 px-5 py-4">
               <div className="flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <span className="flex size-7 items-center justify-center rounded-md bg-accent text-accent-foreground">
                   <ReceiptIndianRupee className="size-4" />
                 </span>
                 <CardTitle className="text-[15px] font-semibold tracking-[-0.015em] text-slate-900">
@@ -608,21 +608,21 @@ export function QuoteEditorForm({
                 </div>
               </dl>
 
-              <div className="mt-4 rounded-xl bg-slate-950 px-4 py-3.5 text-white">
-                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400">Grand total</p>
+              <div className="mt-4 border-y border-[var(--color-ink)] bg-[var(--color-ink)] px-4 py-3.5 text-primary-foreground">
+                <p className="text-[11px] font-medium text-primary-foreground/70">Grand total</p>
                 <p className="mt-1 text-[26px] font-semibold leading-none tracking-[-0.035em] tabular-nums">
                   {totals ? formatINR(totals.grandTotalMinor) : "—"}
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-blue-100 bg-blue-50/70 px-3.5 py-3">
+              <div className="mt-4 flex items-center justify-between gap-3 border-l-2 border-primary bg-accent/70 px-3.5 py-3">
                 <div>
-                  <p className="text-xs font-medium text-blue-900">Required advance</p>
+                  <p className="text-xs font-medium text-accent-foreground">Required advance</p>
                   {percentBp(advancePercentage) !== null ? (
-                    <p className="mt-0.5 text-[11px] text-blue-700/80">{formatQuantity(advancePercentage || "0")}% of grand total</p>
+                    <p className="mt-0.5 text-[11px] text-accent-foreground/80">{formatQuantity(advancePercentage || "0")}% of grand total</p>
                   ) : null}
                 </div>
-                <p className="text-base font-semibold text-blue-950 tabular-nums">
+                <p className="text-base font-semibold text-accent-foreground tabular-nums">
                   {totals ? formatINR(totals.requiredAdvanceMinor) : "—"}
                 </p>
               </div>
@@ -640,7 +640,7 @@ export function QuoteEditorForm({
                   pendingIntent={pendingIntent}
                   pendingLabel={mode === "edit" ? "Publishing…" : "Saving…"}
                   onClickIntent={setPendingIntent}
-                  className="h-11 w-full rounded-xl text-[14.5px] shadow-[0_8px_20px_-9px_rgba(37,99,235,0.9)]"
+                  className="h-11 w-full rounded-[var(--radius-control)] text-[14.5px] shadow-none"
                 >
                   {mode === "edit" ? (
                     <>
@@ -661,7 +661,7 @@ export function QuoteEditorForm({
                   pendingLabel={mode === "edit" ? "Saving…" : "Publishing…"}
                   onClickIntent={setPendingIntent}
                   variant="outline"
-                  className="h-10 w-full rounded-xl bg-white"
+                  className="h-10 w-full rounded-[var(--radius-control)] bg-card"
                 >
                   {mode === "edit" ? (
                     <>

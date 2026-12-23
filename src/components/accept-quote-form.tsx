@@ -19,12 +19,12 @@ export function AcceptQuoteForm({ token, grandTotalLabel }: { token: string; gra
 
   if (state?.ok) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5" data-testid="accept-success">
-        <span className="flex size-10 items-center justify-center rounded-full bg-emerald-600 text-white">
+      <div className="border-l-2 border-primary bg-accent/60 p-5" data-testid="accept-success">
+        <span className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <CheckCircle2 className="size-5" />
         </span>
-        <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-emerald-950">Quotation accepted</h3>
-        <p className="mt-1.5 text-sm leading-6 text-emerald-800">
+        <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-foreground">Quotation accepted</h3>
+        <p className="mt-1.5 text-sm leading-6 text-accent-foreground">
           Your acceptance has been recorded. The business will confirm the event booking and contact you about the
           advance payment.
         </p>
@@ -43,7 +43,7 @@ export function AcceptQuoteForm({ token, grandTotalLabel }: { token: string; gra
       {state?.error ? <FormAlert tone="error">{state.error}</FormAlert> : null}
 
       <div>
-        <Label htmlFor="customerName" className="mb-1.5 text-[13px] font-medium text-slate-800">
+        <Label htmlFor="customerName" className="mb-1.5 text-[13px] font-medium text-foreground">
           Your full name <span className="text-rose-500">*</span>
         </Label>
         <Input
@@ -54,14 +54,14 @@ export function AcceptQuoteForm({ token, grandTotalLabel }: { token: string; gra
           maxLength={120}
           required
           aria-invalid={Boolean(errors.customerName)}
-          className="h-11 rounded-xl border-slate-300 bg-white px-3.5 text-[15px] shadow-xs"
+          className="h-11 rounded-[var(--radius-control)] border-border bg-card px-3.5 text-[15px] shadow-none"
         />
         <FieldError message={errors.customerName?.[0]} />
       </div>
 
       <label
         htmlFor="confirmed"
-        className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-[13px] leading-5 text-slate-700 transition-colors hover:bg-slate-50"
+        className="flex cursor-pointer items-start gap-3 rounded-[var(--radius-control)] border border-border bg-muted/50 p-3.5 text-[13px] leading-5 text-foreground transition-colors hover:bg-muted"
       >
         <input
           id="confirmed"
@@ -70,18 +70,18 @@ export function AcceptQuoteForm({ token, grandTotalLabel }: { token: string; gra
           value="on"
           required
           aria-invalid={Boolean(errors.confirmed)}
-          className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-blue-600"
+          className="mt-0.5 size-4 shrink-0 rounded border-border accent-primary"
         />
         <span>
           I have reviewed this quotation and accept the services, the grand total of{" "}
-          <span className="font-semibold text-slate-900">{grandTotalLabel}</span> and the payment terms.
+          <span className="font-semibold text-foreground">{grandTotalLabel}</span> and the payment terms.
         </span>
       </label>
       <FieldError message={errors.confirmed?.[0]} />
 
       <SubmitButton
         pendingLabel="Recording acceptance…"
-        className="h-12 w-full rounded-xl text-[15px] shadow-[0_10px_24px_-10px_rgba(37,99,235,0.95)]"
+        className="h-12 w-full rounded-[var(--radius-control)] text-[15px] shadow-none"
         data-testid="accept-quote-button"
       >
         Accept quotation
