@@ -1,0 +1,3 @@
+-- QuoteFlow does not seed business data in migrations.
+-- Create the optional local demo owner with `npm run seed:demo` after setting
+-- DEMO_EMAIL, DEMO_PASSWORD, DEMO_FULL_NAME and DEMO_BUSINESS_NAME in .env.local.

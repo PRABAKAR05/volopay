@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { CalendarCheck2, CalendarX2, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { formatDate } from "@/lib/dates";
+
+type BookedDate = { event_date: string; event_name: string };
+
+export function DateAvailabilityChecker({ today, bookedDates }: { today: string; bookedDates: BookedDate[] }) {
+  const [date, setDate] = useState("");
+  const match = date ? bookedDates.find((booking) => booking.event_date === date) : undefined;
+
+  return (
+    <div>
+      <Label htmlFor="availability-date" className="mb-1.5 text-[13px] font-medium text-slate-800">
+        Event date
+      </Label>
+      <div className="relative">
+        <Input
+          id="availability-date"
+          type="date"
+          min={today}
+          value={date}
+          onChange={(event) => setDate(event.target.value)}
+          className="h-11 rounded-xl border-slate-300 bg-white px-3.5 text-sm shadow-xs"
+          data-testid="availability-date-input"
+        />
+      </div>
+
+      <div className="mt-3" aria-live="polite" data-testid="availability-result">
+        {!date ? (
+          <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-3.5 py-3 text-xs leading-5 text-slate-500">
+            <Search className="mt-0.5 size-3.5 shrink-0" />
+            Pick a date to check it against your confirmed bookings.
+          </div>
+        ) : match ? (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-rose-800">
+            <p className="flex items-center gap-2 text-[13px] font-semibold">
+              <CalendarX2 className="size-4" />
+              Unavailable on {formatDate(date, "long")}
+            </p>
+            <p className="mt-1.5 text-xs leading-5">
+              Already confirmed for <span className="font-semibold">{match.event_name}</span>. You can still create
+              quotations for this date, but a second booking cannot be confirmed.
+            </p>
+          </div>
+        ) : (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-emerald-800">
+            <p className="flex items-center gap-2 text-[13px] font-semibold">
+              <CalendarCheck2 className="size-4" />
+              Available on {formatDate(date, "long")}
+            </p>
+            <p className="mt-1.5 text-xs leading-5">
+              No confirmed booking exists on this date. The database enforces this again when you confirm a booking.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
